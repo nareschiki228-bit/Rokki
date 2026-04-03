@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Roki.com</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: url("background.jpg") no-repeat center/cover;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+/* затемнення + blur */
+body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(7px);
+    z-index: 0;
+}
+
+/* 🔥 glow ефект */
+body::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(139,92,246,0.25), transparent);
+    top: 20%;
+    left: 10%;
+    filter: blur(100px);
+    z-index: 0;
+}
+
+/* логотип */
+.logo {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    font-size: 28px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    z-index: 2;
+}
+
+/* контейнер */
+.container {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 80px;
+}
+
+/* меню */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    animation: fadeUp 0.8s ease;
+}
+
+/* кнопка */
+.btn {
+    position: relative;
+    padding: 20px 45px;
+    width: 280px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.15);
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    transition: 0.3s;
+    overflow: hidden;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* світлова рамка */
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50px;
+    padding: 2px;
+
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        #8b5cf6,
+        transparent 70%
+    );
+
+    background-size: 200% 200%;
+
+    -webkit-mask: 
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+
+    opacity: 0;
+}
+
+/* hover */
+.btn:hover::before {
+    opacity: 1;
+    animation: borderRun 1.2s linear infinite;
+}
+
+.btn:hover {
+    transform: translateX(10px) scale(1.03);
+    box-shadow: 0 0 25px rgba(139,92,246,0.5);
+}
+
+/* натискання */
+.btn:active {
+    transform: scale(0.95);
+    background: rgba(139,92,246,0.2);
+}
+
+/* анімація */
+@keyframes borderRun {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* плавна поява */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="logo">Roki Shop</div>
+
+<div class="container">
+    <div class="menu">
+        <button class="btn" onclick="location.href='p2.html'">Асортимент</button>
+        <button class="btn" onclick="location.href='p1.html'">Задания</button>
+        <button class="btn" onclick="location.href='p3.html'">Отзывы</button>
+        <button class="btn" onclick="location.href='p4.html'">Модер</button>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Асортимент</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: url("background.jpg") no-repeat center/cover;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    overflow-y: auto;
+}
+
+/* затемнення + blur */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    z-index: 0;
+}
+
+/* glow */
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(139,92,246,0.25), transparent);
+    top: 20%;
+    left: 10%;
+    filter: blur(100px);
+    z-index: 0;
+}
+
+/* логотип */
+.logo {
+    position: relative;
+    font-size: 28px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin: 30px 40px;
+    z-index: 2;
+
+    text-decoration: none; /* прибирає підкреслення */
+    color: white; /* щоб не був синій */
+    display: inline-block;
+}
+
+.logo:hover {
+    opacity: 0.8;
+}
+
+/* контейнер */
+.container {
+    position: relative;
+    z-index: 1;
+    padding: 20px 40px 40px;
+
+    animation: pageEnter 0.6s ease-out;
+}
+
+/* текст */
+.info-text {
+    max-width: 880px;
+    margin-bottom: 25px;
+    padding: 10px 5px;
+}
+
+/* сітка */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+/* картка */
+.item {
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* заголовок */
+.item p {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* список */
+.item ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* елементи списку */
+.item li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 6px;
+}
+
+/* кастомні точки */
+.item li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #8b5cf6;
+    font-size: 14px;
+}
+
+/* glow рамка */
+.item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        #8b5cf6,
+        transparent 70%
+    );
+
+    background-size: 200% 200%;
+
+    -webkit-mask: 
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+
+    opacity: 0;
+}
+
+.item:hover::before {
+    opacity: 1;
+    animation: borderRun 1.2s linear infinite;
+}
+
+.item:hover {
+    transform: none; /* або просто видали цей рядок */
+    box-shadow: 0 0 20px rgba(139,92,246,0.4);
+}
+/* широкий блок */
+.wide {
+    grid-column: 2 / span 2;
+}
+
+/* кнопка */
+.btn {
+    position: relative;
+    margin-top: 10px;
+    padding: 15px 35px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,0.15);
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+/* glow рамка як у .item */
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50px;
+    padding: 2px;
+
+    background: linear-gradient(
+        120deg,
+        transparent 30%,
+        #8b5cf6,
+        transparent 70%
+    );
+
+    background-size: 200% 200%;
+
+    -webkit-mask: 
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+
+    opacity: 0;
+}
+
+/* анімація при наведенні */
+.btn:hover::before {
+    opacity: 1;
+    animation: borderRun 1.2s linear infinite;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(139,92,246,0.5);
+}
+
+/* анімація */
+@keyframes borderRun {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+@keyframes pageEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="logo">Roki Shop</a>
+
+<div class="container">
+
+    <div class="info-text">
+        На весь товар ниже предоставляется вечная гарантия. Если есть вопросы по поводу товара, обращайтесь в поддержку, по покупке тоже (сразу пишите чем оплата и какая категория):<a href="https://t.me/modertp" target="_blank" style="color: white; text-decoration: none;">
+        <b>@modertp</b>
+    </a>
+
+     Оплата принимается в рублях, грн, крипте любой, нфт подарках и телеграм звездах (учитывайте комиссию 15% либо спрашивайте у админа!)
+     
+    </div>
+
+    <div class="grid">
+
+        <!-- ТУТ ПРОСТО ВСТАВЛЯЄШ БУДЬ-ЯКИЙ СПИСОК -->
+        <div class="item">
+            <p>В nерeмешky 3-18 лет:</p>
+            <ul>
+                <li>100GB - 3 USD |250 RUB| 125 ГРН|125 ★</li>
+                <li>300GB - 5 USD | 400 RUB | 250 ГРН |250★</li>
+                <li>500GB - 8 USD | 700 RUB | 350 ГРН | 350★</li>
+                
+            </ul>
+        </div>
+         <div class="item">
+            <p>(Д0 10 леt) Юные</p>
+            <ul>
+                <li>100GB - 4 USD | 400 RUB | 200 ГРН |200★</li>
+                <li>250GB - 6 USD | 600 RUB | 300 ГРН |300★</li>
+                <li>500GB - 8 USD | 800 RUB | 400 ГРН |400★</li>
+                
+            </ul>
+        </div>
+
+        <div class="item">
+            <p>(11–18) П0dрosтku</p>
+            <ul>
+                <li>100GB - 4 USD | 400 RUB | 200ГРН |200★</li>
+                <li>250 GB - 7 USD | 600 RUB | 300ГРН |300★</li>
+                <li>500GB - 10 USD | 1000 RUB | 500ГРН |500★</li>
+                
+            </ul>
+        </div>
+
+        <div class="item">
+            <p>(14–17) Шkolницы</p>
+            <ul>
+                <li>100GB - 5 USD | 400 RUB | 250ГРН |250★</li>
+                <li>250 GB - 8 USD | 700 RUB | 350ГРН |350★</li>
+                <li>500GB - 12 USD | 1100 RUB | 600ГРН |600★</li>
+                
+            </ul>
+        </div>
+
+        <div class="item">
+            <p>🧒G@y</p>
+            <ul>
+                <li>100GB - 5 USD | 500 RUB| 250ГРН |250★</li>
+                <li>250GB - 7 USD | 700 RUB| 350ГРН |350★</li>
+                <li>500GB - 10 USD | 1000 RUB| 500ГРН |500★</li>
+                
+            </ul>
+        </div>
+
+        <div class="item">
+            <p>💃Lesb1</p>
+            <ul>
+                <li>100GB - 5 USD | 500 RUB|250 ГРН |250★</li>
+                <li>250GB - 7 USD | 700 RUB| 350ГРН |350★</li>
+                <li>500GB - 10 USD | 1000 RUB| 500ГРН |500★</li>
+                
+            </ul>
+        </div>
+
+        <div class="item">
+            <p>🐶Z00 </p>
+            <ul>
+                <li>100GB - 5 USD | 500 RUB|250 ГРН |250★</li>
+                <li>250GB - 7 USD | 700 RUB| 350ГРН |350★</li>
+                <li>500GB - 10 USD | 1000 RUB| 500ГРН |500★</li>
+                
+            </ul>
+        </div>
+
+        <div class="item">
+            <p>💃🧒ИHЦEST</p>
+            <ul>
+                <li>100GB - 5 USD | 500 RUB|250 ГРН |250★</li>
+                <li>250GB - 7 USD | 700 RUB| 350ГРН |350★</li>
+                <li>500GB - 10 USD | 1000 RUB| 500ГРН |500★</li>
+                
+            </ul>
+        </div>
+
+        <div class="item">
+            <p>🔪🩸Изн0s</p>
+            <ul>
+                <li>250GB - 7 USD | 650RUB| 350ГРН | 350★</li>
+                <li>500GB - 10 USD | 1000 RUB| 500ГРН |500★</li>
+                <li>1TB - 25 USD | 2500 RUB| 1000ГРН |1000★</li>
+                
+            </ul>
+        </div>
+
+        <div class="item">
+            <p>📍500GB (11–18) и 500GB (До 10 лет) + П0Dar0к (50GB Фото 30.000)</p>
+            <ul>
+                <li>- 10 USD | 1000 RUB | 500 ГРН |500★</li>
+                
+            </ul>
+        </div>
+
+        <div class="item">
+            <p>🍑🍓SОВЕРШЕНН0 SЕКRЕТН0Е🔪🩸 - 10 пpuвat tg kанал0в + 500гб (др04ка, с0ло, uзн0s в шк0лe, на улuце, и тд.) В0ЗРАSТ 14-17</p>
+            <ul>
+                <li>- 7.5 USD | 750 RUB | 375 ГРН |375★</li>
+            </ul>
+        </div>
+
+        <div class="item">
+            <p>🔪🩸Ж2SТЬ 1ТБ (рas4лнеHк@, yбйstв@, nыtku u мн0г0 прuв@т sekretnoi uHфы)</p>
+            <ul>
+                <li>- 5 USD | 500 RUB | 250 ГРН |250★</li>
+                
+            </ul>
+        </div>
+
+    
+
+    </div>
+
+    <div class="item wide">🍑🍑🍑Веsь assсорtuменt (вsе т0в@ры из пр@йsа) 15TB - 30 USD | 2500 RUB|1250 ГРН |1250★
+❗️ЗА ПОКУПКОЙ В ЛС:
+     <a href="https://t.me/modertp" target="_blank" style="color: white; text-decoration: none;">
+        <b>@modertp</b>
+    </a>
+    </div>
+
+    <button class="btn" onclick="location.href='index.html'">Назад</button>
+
+</div>
+
+</body>
+</html>
